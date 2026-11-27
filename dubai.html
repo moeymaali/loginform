@@ -285,22 +285,32 @@
         }
 
         let total = 0;
+        const selectedNames = [];
 
         selectedPlaces.forEach(function (place) {
-            total += Number(place.value);
-        });
+         total += Number(place.value);
+
+            const card = place.closest(".dubai-card");
+            const name = card.querySelector("h3").textContent.trim();
+
+        selectedNames.push(name);
+});
+
+        const placesText = "Selected places: " + selectedNames.join(", ");
+        
 
         const remaining = Number(budgetInput.value) - total;
 
-        if (remaining < 0) {
-            result.textContent =
-                "Total: €" + total +
-                ". €" + Math.abs(remaining) + " over budget.";
+       if (remaining < 0) {
+    result.textContent =
+              placesText + "\n\nTotal: €" + total +
+              "\n€" + Math.abs(remaining) + " over budget.";
         } else {
             result.textContent =
-                "Total: €" + total +
-                ". €" + remaining + " left in your budget.";
+             placesText + "\n\nTotal: €" + total +
+         "\n€" + remaining + " left in your budget.";
         }
+       
     });
 </script>
 </body>
